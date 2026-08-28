@@ -9,14 +9,14 @@
             {
                 Console.Clear();
                 Store.PrintStoreInfo(bag);
-                int action = ConsoleInput.ReadIntInRange("번호 : ", 0, 4);
+                int action = ConsoleInput.ReadIntInRange("번호 : ", 1, 6);
                 int menuNumber;
                 int menuAmount;
 
                 switch (action)
                 {
                     // 분류별 메뉴판
-                    case 0:
+                    case 1:
                         Store.PrintStoreMenuType();
                         int menuTypeNumber = ConsoleInput.ReadIntInRange("분류 번호 : ", 1, Store.TOTAL_MENU_TYPE);
                         Store.PrintStoreMenuByType(menuTypeNumber);
@@ -24,7 +24,7 @@
                         break;
 
                     // 담기
-                    case 1:
+                    case 2:
                         menuNumber = ConsoleInput.ReadIntInRange("메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);
                         menuAmount = ConsoleInput.ReadIntAtLeast("수량 : ", 0);
                         bag.Add(menuNumber, menuAmount);
@@ -32,7 +32,7 @@
                         break;
 
                     // 수량 변경
-                    case 2:
+                    case 3:
                         menuNumber = ConsoleInput.ReadIntInRange("변경할 메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);
                         menuAmount = ConsoleInput.ReadIntAtLeast("변경 수량 : ", 0);
                         if (bag.CanChange(menuNumber, menuAmount))
@@ -47,13 +47,13 @@
                         break;
 
                     // 전체 비우기
-                    case 3:
+                    case 4:
                         bag.Clear();
                         ConsoleInput.Pause();
                         break;
 
                     // 결제
-                    case 4:
+                    case 5:
                         if (bag.IsEmpty())
                         {
                             Console.WriteLine("장바구니가 비어있습니다.");
@@ -80,7 +80,7 @@
                         break;
 
                     // 영업 종료
-                    case 5:
+                    case 6:
                         Store.IsOpen = false;
                         Store.PrintTotalProfit();
                         break;

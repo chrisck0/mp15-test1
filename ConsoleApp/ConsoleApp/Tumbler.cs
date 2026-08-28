@@ -1,6 +1,7 @@
-﻿public class BlueTumbler : Menu
+﻿public class Tumbler : Menu
 {
-    public BlueTumbler() : base("블루 텀블러", 60000, MenuType.Tumbler, MenuNumber.BlueTumbler)
+    int[] _extraOptionPrice = [1000];
+    public Tumbler() : base("텀블러", 60000, MenuType.Tumbler, MenuNumber.Tumbler)
     {
 
     }
@@ -22,6 +23,6 @@
 
     public override string PriceType()
     {
-        return "정가";
+        return $"기본 : +0원, 커스텀 : +{_extraOptionPrice[0]}원";
     }
 }

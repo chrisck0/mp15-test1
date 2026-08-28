@@ -29,7 +29,7 @@
             new PeachIceTea(),
             new ChocoCake(),
             new Macaron(),
-            new BlueTumbler()
+            new Tumbler()
         };
 
         foreach (Menu menu in menus) {
@@ -57,7 +57,7 @@
             new PeachIceTea(),
             new ChocoCake(),
             new Macaron(),
-            new BlueTumbler()
+            new Tumbler()
         };
 
         foreach (Menu menu in menus)

@@ -4,5 +4,5 @@
     PeachIceTea,
     ChocoCake,
     Macaron,
-    BlueTumbler
+    Tumbler
 }
