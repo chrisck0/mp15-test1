@@ -2,7 +2,7 @@
 {
     public static int TotalNum = 0;
     public int DISCOUNT_RATE = 10;
-
+    public int DISCOUNT_COUNT = 5;
     public ChocoCake() : base("초코 케이크", 8000, MenuType.Dessert)
     {
         TotalNum++;
@@ -10,7 +10,7 @@
 
     public override int CalculatePrice()
     {
-        if (TotalNum >= 3)
+        if (TotalNum >= DISCOUNT_COUNT)
         {
             return Price * (100 - DISCOUNT_RATE) / 100;
         }
