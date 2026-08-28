@@ -1,6 +1,5 @@
 ﻿public class Macaron : Menu
 {
-    public static int TotalNum { get; private set; }
     public int DISCOUNT_RATE = 10;
     public int DISCOUNT_COUNT = 5;
 
