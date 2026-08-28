@@ -10,6 +10,9 @@
                 Console.Clear();
                 Store.PrintStoreInfo(bag);
                 int action = ConsoleInput.ReadIntInRange("번호 : ", 0, 4);
+                int menuNumber;
+                int menuAmount;
+
                 switch (action)
                 {
                     // 분류별 메뉴판
@@ -22,19 +25,35 @@
 
                     // 담기
                     case 1:
-                        int menuNumber = ConsoleInput.ReadIntInRange("메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);
-                        int menuAmount = ConsoleInput.ReadIntAtLeast("수량 : ", 0);
+                        menuNumber = ConsoleInput.ReadIntInRange("메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);
+                        menuAmount = ConsoleInput.ReadIntAtLeast("수량 : ", 0);
                         bag.Add(menuNumber, menuAmount);
                         ConsoleInput.Pause();
                         break;
 
-                    // 전체 비우기
+                    // 수량 변경
                     case 2:
+                        menuNumber = ConsoleInput.ReadIntInRange("변경할 메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);
+                        menuAmount = ConsoleInput.ReadIntAtLeast("변경 수량 : ", 0);
+                        if (bag.CanChange(menuNumber, menuAmount))
+                        {
+                            Console.WriteLine("수량이 변경되었습니다.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("장바구니에 해당 품목이 없습니다.");
+                        }
+                        ConsoleInput.Pause();
+                        break;
+
+                    // 전체 비우기
+                    case 3:
                         bag.Clear();
                         ConsoleInput.Pause();
                         break;
 
-                    case 3:
+                    // 결제
+                    case 4:
                         if (bag.IsEmpty())
                         {
                             Console.WriteLine("장바구니가 비어있습니다.");
@@ -59,7 +78,9 @@
 
                         ConsoleInput.Pause();
                         break;
-                    case 4:
+
+                    // 영업 종료
+                    case 5:
                         Store.IsOpen = false;
                         Store.PrintTotalProfit();
                         break;
