@@ -3,7 +3,7 @@
     public int DISCOUNT_RATE = 10;
     public int DISCOUNT_COUNT = 5;
 
-    public ChocoCake() : base("초코 케이크", 8000, MenuType.Dessert, MenuNumber.ChocoCake, false)
+    public ChocoCake() : base("초코 케이크", 8000, MenuType.Dessert, MenuNumber.ChocoCake)
     {
 
     }

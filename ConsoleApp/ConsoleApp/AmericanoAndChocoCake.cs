@@ -1,6 +1,6 @@
 ﻿public class AmericanoAndChocoCake : Menu
 {
-    public AmericanoAndChocoCake() : base("아메리카노와 초코 케이크 세트", 12000, MenuType.Set, MenuNumber.AmericanoAndChocoCake, false)
+    public AmericanoAndChocoCake() : base("아메리카노와 초코 케이크 세트", 12000, MenuType.Set, MenuNumber.AmericanoAndChocoCake)
     {
 
     }

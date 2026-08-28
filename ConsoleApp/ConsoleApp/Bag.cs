@@ -3,38 +3,19 @@
 public class Bag
 {
     List<Menu> menus = new List<Menu>();
-    public void Add(int menu, int extraOption, int amount)
+    public void Add(int menu, int amount)
     {
         foreach (Menu m in menus)
         {
             if (m.MenuNumber == (MenuNumber)menu)
             {
-                AddIfHasExtraOption(m, extraOption, amount);
-
                 m.SetTotalNum(m.TotalNum + amount);
                 return;
             }
         }
         Menu newMenu = MenuNumberToMenu((MenuNumber)menu);
-        AddIfHasExtraOption(newMenu, extraOption, amount);
         newMenu.SetTotalNum(amount);
         menus.Add(newMenu);
-    }
-
-    public void AddIfHasExtraOption(Menu menu, int extraOption, int amount)
-    {
-        if (extraOption != 0)
-        {
-            if (menu.HasExtraOption)
-            {
-                int previousNum = menu.ExtraOptionNum;
-                menu.SetExtraOption(previousNum + amount);
-            }
-            else
-            {
-                Console.WriteLine("해당 메뉴는 추가 옵션이 없으므로 기본으로 제공됩니다.");
-            }
-        }
     }
 
     public bool CanChange(int menu, int amount)

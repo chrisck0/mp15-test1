@@ -12,7 +12,6 @@ public class Program {
             Store.PrintStoreInfo(bag);
             int action = ConsoleInput.ReadIntInRange("번호 : ", 1, 6);
             int menuNumber;
-            int menuExtraOption;
             int menuAmount;
 
             switch (action)
@@ -28,9 +27,8 @@ public class Program {
                 // 담기
                 case 2:
                     menuNumber = ConsoleInput.ReadIntInRange("메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);
-                    menuExtraOption = ConsoleInput.ReadIntInRange("추가 옵션(예 : 1, 아니오 : 0) : ", 0, 1);
                     menuAmount = ConsoleInput.ReadIntAtLeast("수량 : ", 0);
-                    bag.Add(menuNumber, menuExtraOption, menuAmount);
+                    bag.Add(menuNumber, menuAmount);
                     ConsoleInput.Pause();
                     break;
 
