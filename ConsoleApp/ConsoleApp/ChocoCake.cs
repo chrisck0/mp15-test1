@@ -1,0 +1,27 @@
+﻿public class ChocoCake : Menu
+{
+    public static int TotalNum = 0;
+    public int DISCOUNT_RATE = 10;
+
+    public ChocoCake() : base("초코 케이크", 8000, MenuType.Dessert)
+    {
+        TotalNum++;
+    }
+
+    public override int CalculatePrice()
+    {
+        if (TotalNum >= 3)
+        {
+            return Price * (100 - DISCOUNT_RATE) / 100;
+        }
+        else
+        {
+            return Price;
+        }
+    }
+
+    public override void ResetTotalNum()
+    {
+        TotalNum = 0;
+    }
+}
