@@ -1,6 +1,6 @@
 ﻿public enum MenuType
 {
-    Drink,
+    Drink = 1,
     Dessert,
     Tumbler
 }
