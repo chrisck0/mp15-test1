@@ -1,0 +1,19 @@
+﻿public class Americano : Menu
+{
+    public static int TotalNum = 0;
+
+    public Americano() : base("아메리카노", 5, MenuType.Drink)
+    {
+        TotalNum++;
+    }
+
+    public override int CalculatePrice()
+    {
+        return Price;
+    }
+
+    public override void ResetTotalNum()
+    {
+        TotalNum = 0;
+    }
+}
