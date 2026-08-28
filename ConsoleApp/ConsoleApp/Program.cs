@@ -9,9 +9,17 @@
             {
                 Console.Clear();
                 Store.PrintStoreInfo(bag);
-                int action = ConsoleInput.ReadIntInRange("번호 : ", 1, 4);
+                int action = ConsoleInput.ReadIntInRange("번호 : ", 0, 4);
                 switch (action)
                 {
+                    // 분류별 메뉴판
+                    case 0:
+                        Store.PrintStoreMenuType();
+                        int menuTypeNumber = ConsoleInput.ReadIntInRange("분류 번호 : ", 1, Store.TOTAL_MENU_TYPE);
+                        Store.PrintStoreMenuByType(menuTypeNumber);
+                        ConsoleInput.Pause();
+                        break;
+
                     // 담기
                     case 1:
                         int menuNumber = ConsoleInput.ReadIntInRange("메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);

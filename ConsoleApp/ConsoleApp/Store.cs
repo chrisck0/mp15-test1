@@ -2,6 +2,7 @@
 {
     public const string STORE_NAME = "별다방";
     public const int TOTAL_MENU_NUM = 5;
+    public const int TOTAL_MENU_TYPE = 3;
 
     public static bool IsOpen = true;
     private static int _orderNum = 0;
@@ -16,7 +17,7 @@
         Console.WriteLine("----------------------------------------");
         bag.PrintBag();
         Console.WriteLine("----------------------------------------");
-        Console.WriteLine("1. 담기   2. 전체 비우기   3. 결제   4. 영업 종료");
+        Console.WriteLine("0. 분류별 메뉴판   1. 담기   2. 전체 비우기   3. 결제   4. 영업 종료");
     }
 
     public static void PrintMenu()
@@ -33,6 +34,38 @@
 
         foreach (Menu menu in menus) {
             Console.WriteLine($"  {(int)menu.MenuNumber}. {menu.Name} ({MenuTypeToKR(menu.MenuType)})  {menu.Price}원  [{menu.PriceType()}]");
+        }
+    }
+
+    public static void PrintStoreMenuType()
+    {
+        for (int i = 1;  i <= TOTAL_MENU_TYPE; i++)
+        {
+            Console.Write($"{i}. {MenuTypeToKR((MenuType)i)}   ");
+        }
+        Console.WriteLine();
+    }
+
+    public static void PrintStoreMenuByType(int num)
+    {
+        Console.WriteLine("----------------------------------------");
+        Console.WriteLine($"[{MenuTypeToKR((MenuType)num)} 메뉴판]");
+
+        Menu[] menus = new Menu[]
+        {
+            new Americano(),
+            new PeachIceTea(),
+            new ChocoCake(),
+            new Macaron(),
+            new BlueTumbler()
+        };
+
+        foreach (Menu menu in menus)
+        {
+            if (menu.MenuType == (MenuType)num)
+            {
+                Console.WriteLine($"  {(int)menu.MenuNumber}. {menu.Name} ({MenuTypeToKR(menu.MenuType)})  {menu.Price}원  [{menu.PriceType()}]");
+            }
         }
     }
 
