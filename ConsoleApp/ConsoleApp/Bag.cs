@@ -5,40 +5,35 @@ public class Bag
     List<Menu> menus = new List<Menu>();
     public void Add(int menu, int amount)
     {
-        MenuNumber menuNumber = (MenuNumber)menu;
-
-        switch (menuNumber)
+        foreach (Menu m in menus)
         {
-            case MenuNumber.Americano:
-                Americano americano = new Americano();
-                menus.Add(americano);
-                americano.SetTotalNum(amount);
-                break;
-
-            case MenuNumber.PeachIceTea:
-                PeachIceTea peachIceTea = new PeachIceTea();
-                menus.Add(peachIceTea);
-                peachIceTea.SetTotalNum(amount);
-                break;
-
-            case MenuNumber.ChocoCake:
-                ChocoCake chocoCake = new ChocoCake();
-                menus.Add(chocoCake);
-                chocoCake.SetTotalNum(amount);
-                break;
-
-            case MenuNumber.Macaron:
-                Macaron macaron = new Macaron();
-                menus.Add(macaron);
-                macaron.SetTotalNum(amount);
-                break;
-
-            case MenuNumber.BlueTumbler:
-                BlueTumbler blueTumbler = new BlueTumbler();
-                menus.Add(blueTumbler);
-                blueTumbler.SetTotalNum(amount);
-                break;
+            if (m.MenuNumber == (MenuNumber)menu)
+            {
+                m.SetTotalNum(m.TotalNum + amount);
+                return;
+            }
         }
+        Menu newMenu = MenuNumberToMenu((MenuNumber)menu);
+        newMenu.SetTotalNum(amount);
+        menus.Add(newMenu);
+    }
+
+    public bool CanChange(int menu, int amount)
+    {
+        foreach (Menu m in menus)
+        {
+            if (m.MenuNumber == (MenuNumber)menu)
+            {
+                m.SetTotalNum(amount);
+
+                if (amount == 0)
+                {
+                    menus.Remove(m);
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
     public void Clear()
@@ -77,5 +72,27 @@ public class Bag
     public bool IsEmpty()
     {
         return menus.Count == 0;
+    }
+
+    public Menu MenuNumberToMenu(MenuNumber menuNumber)
+    {
+        switch (menuNumber)
+        {
+            case MenuNumber.Americano:
+                return new Americano();
+
+            case MenuNumber.PeachIceTea:
+                return new PeachIceTea();
+
+            case MenuNumber.ChocoCake:
+                return new ChocoCake();
+
+            case MenuNumber.Macaron:
+                return new Macaron();
+
+            case MenuNumber.BlueTumbler:
+                return new BlueTumbler();
+        }
+        return new Americano();
     }
 }
