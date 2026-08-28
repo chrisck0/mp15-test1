@@ -22,6 +22,6 @@
 
     public override string PriceType()
     {
-        return $"정가";
+        return "정가";
     }
 }

@@ -9,6 +9,7 @@
     {
         return TotalNum * Price;
     }
+
     public override void SetTotalNum(int num)
     {
         TotalNum = num;
@@ -21,7 +22,6 @@
 
     public override string PriceType()
     {
-        string priceType = $"세트 할인!";
-        return priceType;
+        return "세트 할인!";
     }
 }

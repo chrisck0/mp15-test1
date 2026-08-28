@@ -7,8 +7,8 @@
     public static bool IsOpen = true;
     private static int _orderNum = 0;
     private static int _totalProfit = 0;
-
     private static int[] _soldMenuCount = new int[TOTAL_MENU_NUM];
+
     public static void PrintStoreInfo(Bag bag)
     {
         Console.WriteLine("----------------------------------------");
