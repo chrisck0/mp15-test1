@@ -12,5 +12,6 @@
     }
 
     public abstract int CalculatePrice();
+    public abstract void SetTotalNum(int num);
     public abstract void ResetTotalNum();
 }
