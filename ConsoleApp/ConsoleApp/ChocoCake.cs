@@ -1,6 +1,6 @@
 ﻿public class ChocoCake : Menu
 {
-    public static int TotalNum { get; private set; } = 0;
+    public static int TotalNum { get; private set; }
     public int DISCOUNT_RATE = 10;
     public int DISCOUNT_COUNT = 5;
     public ChocoCake() : base("초코 케이크", 8000, MenuType.Dessert)
@@ -18,6 +18,10 @@
         {
             return Price;
         }
+    }
+    public override void SetTotalNum(int num)
+    {
+        TotalNum = num;
     }
 
     public override void ResetTotalNum()
