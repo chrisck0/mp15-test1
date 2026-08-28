@@ -86,6 +86,7 @@ public class Program {
                 case 6:
                     Store.IsOpen = false;
                     Store.PrintTotalProfit();
+                    Store.PrintStoreResult();
                     break;
             }
         }

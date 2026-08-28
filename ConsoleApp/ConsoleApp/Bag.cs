@@ -74,6 +74,14 @@ public class Bag
         return totalPrice;
     }
 
+    public void AddMenuCount(int[] soldMenuCount)
+    {
+        foreach (Menu menu in menus)
+        {
+            soldMenuCount[(int)menu.MenuNumber - 1] += menu.TotalNum;
+        }
+    }
+
     public void PrintBag()
     {
         Console.WriteLine("[장바구니]");
@@ -111,6 +119,9 @@ public class Bag
 
             case MenuNumber.Tumbler:
                 return new Tumbler();
+
+            case MenuNumber.AmericanoAndChocoCake:
+                return new AmericanoAndChocoCake();
         }
         return new Americano();
     }
