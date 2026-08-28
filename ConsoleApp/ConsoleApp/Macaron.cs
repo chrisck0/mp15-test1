@@ -1,0 +1,27 @@
+﻿public class Macaron : Menu
+{
+    public static int TotalNum = 0;
+    public int DISCOUNT_RATE = 10;
+
+    public Macaron() : base("마카롱", 3500, MenuType.Dessert)
+    {
+        TotalNum++;
+    }
+
+    public override int CalculatePrice()
+    {
+        if (TotalNum >= 3)
+        {
+            return Price * (100 - DISCOUNT_RATE) / 100;
+        }
+        else
+        {
+            return Price;
+        }
+    }
+
+    public override void ResetTotalNum()
+    {
+        TotalNum = 0;
+    }
+}
