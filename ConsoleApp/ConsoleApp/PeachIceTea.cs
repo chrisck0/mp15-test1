@@ -2,7 +2,7 @@
 {
     public static int TotalNum { get; private set; }
 
-    public PeachIceTea() : base("복숭아 아이스티", 6000, MenuType.Drink, MenuNumber.PeachIceTea)
+    public PeachIceTea() : base("복숭아 아이스티", 6000, MenuType.Drink, MenuNumber.PeachIceTea, false)
     {
         TotalNum++;
     }

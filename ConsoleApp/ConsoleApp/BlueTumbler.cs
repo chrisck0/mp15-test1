@@ -2,7 +2,7 @@
 {
     public static int TotalNum { get; private set; }
 
-    public BlueTumbler() : base("블루 텀블러", 3500, MenuType.Tumbler, MenuNumber.BlueTumbler)
+    public BlueTumbler() : base("블루 텀블러", 60000, MenuType.Tumbler, MenuNumber.BlueTumbler, false)
     {
 
     }
