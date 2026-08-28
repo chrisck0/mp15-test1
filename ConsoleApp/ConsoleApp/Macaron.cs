@@ -29,4 +29,10 @@
     {
         TotalNum = 0;
     }
+
+    public override string PriceType()
+    {
+        string priceType = $"{DISCOUNT_COUNT}개 이상 {DISCOUNT_RATE}% 할인";
+        return priceType;
+    }
 }

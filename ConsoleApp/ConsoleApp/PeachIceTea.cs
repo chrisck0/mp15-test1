@@ -21,4 +21,9 @@
     {
         TotalNum = 0;
     }
+
+    public override string PriceType()
+    {
+        return "[정가]";
+    }
 }

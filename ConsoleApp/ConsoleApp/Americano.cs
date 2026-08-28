@@ -2,7 +2,7 @@
 {
     public static int TotalNum { get; private set; }
 
-    public Americano() : base("아메리카노", 5000, MenuType.Drink, MenuNumber.Americano, false)
+    public Americano() : base("아메리카노", 5000, MenuType.Drink, MenuNumber.Americano)
     {
 
     }
@@ -20,5 +20,10 @@
     public override void ResetTotalNum()
     {
         TotalNum = 0;
+    }
+
+    public override string PriceType()
+    {
+        return "[정가]";
     }
 }
