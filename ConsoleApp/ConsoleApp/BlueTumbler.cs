@@ -9,6 +9,7 @@
     {
         return TotalNum * Price;
     }
+
     public override void SetTotalNum(int num)
     {
         TotalNum = num;

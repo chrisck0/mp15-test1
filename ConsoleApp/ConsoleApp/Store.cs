@@ -6,6 +6,7 @@
     public static bool IsOpen = true;
     private static int _orderNum = 0;
     private static int _totalProfit = 0;
+
     public static void PrintStoreInfo(Bag bag)
     {
         Console.WriteLine("----------------------------------------");
@@ -17,6 +18,7 @@
         Console.WriteLine("----------------------------------------");
         Console.WriteLine("1. 담기   2. 전체 비우기   3. 결제   4. 영업 종료");
     }
+
     public static void PrintMenu()
     {
         Console.WriteLine("[메뉴판]");
@@ -28,6 +30,7 @@
             new Macaron(),
             new BlueTumbler()
         };
+
         foreach (Menu menu in menus) {
             Console.WriteLine($"  {(int)menu.MenuNumber}. {menu.Name} ({MenuTypeToKR(menu.MenuType)})  {menu.Price}원  [{menu.PriceType()}]");
         }
