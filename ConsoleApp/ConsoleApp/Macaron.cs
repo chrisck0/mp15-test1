@@ -4,7 +4,7 @@
     public int DISCOUNT_RATE = 10;
     public int DISCOUNT_COUNT = 5;
 
-    public Macaron() : base("마카롱", 3500, MenuType.Dessert, MenuNumber.Macaron, true)
+    public Macaron() : base("마카롱", 3500, MenuType.Dessert, MenuNumber.Macaron)
     {
         TotalNum++;
     }
