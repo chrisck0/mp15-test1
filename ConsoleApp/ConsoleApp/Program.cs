@@ -4,7 +4,59 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Bag bag = new Bag();
+            while (Store.IsOpen)
+            {
+                Console.Clear();
+                Store.PrintStoreInfo(bag);
+                int action = ConsoleInput.ReadIntInRange("번호 : ", 1, 4);
+                switch (action)
+                {
+                    // 담기
+                    case 1:
+                        int menuNumber = ConsoleInput.ReadIntInRange("메뉴 번호 : ", 1, Store.TOTAL_MENU_NUM);
+                        int menuAmount = ConsoleInput.ReadIntAtLeast("수량 : ", 0);
+                        bag.Add(menuNumber, menuAmount);
+                        ConsoleInput.Pause();
+                        break;
+
+                    // 전체 비우기
+                    case 2:
+                        bag.Clear();
+                        ConsoleInput.Pause();
+                        break;
+
+                    case 3:
+                        if (bag.IsEmpty())
+                        {
+                            Console.WriteLine("장바구니가 비어있습니다.");
+                            ConsoleInput.Pause();
+                            break;
+                        }
+
+                        int totalPrice = bag.CalculateTotalPrice();
+                        Console.WriteLine($"합계 금액 : {totalPrice}");
+                        int payedMoney = ConsoleInput.ReadIntAtLeast("받은 금액 : ", 0);
+
+                        if (payedMoney >= totalPrice)
+                        {
+                            Console.WriteLine($"거스름돈 {payedMoney - totalPrice}원입니다.");
+                            Store.CalculateBag(bag);
+                            bag.Clear();
+                        }
+                        else
+                        {
+                            Console.WriteLine($"{totalPrice - payedMoney}원이 모자랍니다.");
+                        }
+
+                        ConsoleInput.Pause();
+                        break;
+                    case 4:
+                        Store.IsOpen = false;
+                        Store.PrintTotalProfit();
+                        break;
+                }
+            }
         }
     }
 }
