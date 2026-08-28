@@ -2,14 +2,14 @@
 {
     public static int TotalNum { get; private set; }
 
-    public PeachIceTea() : base("복숭아 아이스티", 6000, MenuType.Drink)
+    public PeachIceTea() : base("복숭아 아이스티", 6000, MenuType.Drink, MenuNumber.PeachIceTea)
     {
         TotalNum++;
     }
 
     public override int CalculatePrice()
     {
-        return Price;
+        return TotalNum * Price;
     }
 
     public override void SetTotalNum(int num)

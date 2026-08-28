@@ -1,16 +1,15 @@
 ﻿public class BlueTumbler : Menu
 {
     public static int TotalNum { get; private set; }
-    public int DISCOUNT_RATE = 10;
 
-    public BlueTumbler() : base("블루 텀블러", 3500, MenuType.Tumbler)
+    public BlueTumbler() : base("블루 텀블러", 3500, MenuType.Tumbler, MenuNumber.BlueTumbler)
     {
-        TotalNum++;
+
     }
 
     public override int CalculatePrice()
     {
-        return Price;
+        return TotalNum * Price;
     }
     public override void SetTotalNum(int num)
     {

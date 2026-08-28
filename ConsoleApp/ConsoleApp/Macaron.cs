@@ -4,7 +4,7 @@
     public int DISCOUNT_RATE = 10;
     public int DISCOUNT_COUNT = 5;
 
-    public Macaron() : base("마카롱", 3500, MenuType.Dessert)
+    public Macaron() : base("마카롱", 3500, MenuType.Dessert, MenuNumber.Macaron)
     {
         TotalNum++;
     }
@@ -13,11 +13,11 @@
     {
         if (TotalNum >= DISCOUNT_COUNT)
         {
-            return Price * (100 - DISCOUNT_RATE) / 100;
+            return TotalNum * Price * (100 - DISCOUNT_RATE) / 100;
         }
         else
         {
-            return Price;
+            return TotalNum * Price;
         }
     }
     public override void SetTotalNum(int num)
