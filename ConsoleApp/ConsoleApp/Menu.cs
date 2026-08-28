@@ -4,7 +4,7 @@
     public int Price { get; protected set; }
     public MenuType MenuType { get; protected set; }
     public MenuNumber MenuNumber { get; protected set; }
-    public static int TotalPrice { get; protected set; }
+    public int TotalNum { get; protected set; }
 
     public Menu (string name, int price, MenuType type, MenuNumber number) {
         Name = name;

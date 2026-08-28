@@ -1,7 +1,5 @@
 ﻿public class BlueTumbler : Menu
 {
-    public static int TotalNum { get; private set; }
-
     public BlueTumbler() : base("블루 텀블러", 60000, MenuType.Tumbler, MenuNumber.BlueTumbler)
     {
 
@@ -23,6 +21,6 @@
 
     public override string PriceType()
     {
-        return "[정가]";
+        return "정가";
     }
 }

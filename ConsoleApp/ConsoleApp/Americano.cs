@@ -1,7 +1,5 @@
 ﻿public class Americano : Menu
 {
-    public static int TotalNum { get; private set; }
-
     public Americano() : base("아메리카노", 5000, MenuType.Drink, MenuNumber.Americano)
     {
 
@@ -24,6 +22,6 @@
 
     public override string PriceType()
     {
-        return "[정가]";
+        return "정가";
     }
 }

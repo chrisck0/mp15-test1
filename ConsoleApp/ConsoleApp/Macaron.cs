@@ -6,7 +6,7 @@
 
     public Macaron() : base("마카롱", 3500, MenuType.Dessert, MenuNumber.Macaron)
     {
-        TotalNum++;
+
     }
 
     public override int CalculatePrice()
