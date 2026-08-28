@@ -2,7 +2,7 @@
 {
     public static int TotalNum = 0;
 
-    public Americano() : base("아메리카노", 5, MenuType.Drink)
+    public Americano() : base("아메리카노", 5000, MenuType.Drink)
     {
         TotalNum++;
     }
