@@ -1,6 +1,6 @@
 ﻿public enum MenuNumber
 {
-    Americano,
+    Americano = 1,
     PeachIceTea,
     ChocoCake,
     Macaron,
