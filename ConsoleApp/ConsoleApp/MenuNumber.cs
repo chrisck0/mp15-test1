@@ -4,5 +4,6 @@
     PeachIceTea,
     ChocoCake,
     Macaron,
-    Tumbler
+    Tumbler,
+    AmericanoAndChocoCake
 }

@@ -1,13 +1,14 @@
 ﻿public static class Store
 {
     public const string STORE_NAME = "별다방";
-    public const int TOTAL_MENU_NUM = 5;
-    public const int TOTAL_MENU_TYPE = 3;
+    public const int TOTAL_MENU_NUM = 6;
+    public const int TOTAL_MENU_TYPE = 4;
 
     public static bool IsOpen = true;
     private static int _orderNum = 0;
     private static int _totalProfit = 0;
 
+    private static int[] _soldMenuCount = new int[TOTAL_MENU_NUM];
     public static void PrintStoreInfo(Bag bag)
     {
         Console.WriteLine("----------------------------------------");
@@ -29,7 +30,8 @@
             new PeachIceTea(),
             new ChocoCake(),
             new Macaron(),
-            new Tumbler()
+            new Tumbler(),
+            new AmericanoAndChocoCake()
         };
 
         foreach (Menu menu in menus) {
@@ -57,7 +59,8 @@
             new PeachIceTea(),
             new ChocoCake(),
             new Macaron(),
-            new Tumbler()
+            new Tumbler(),
+            new AmericanoAndChocoCake()
         };
 
         foreach (Menu menu in menus)
@@ -69,10 +72,31 @@
         }
     }
 
+    public static void PrintStoreResult()
+    {
+        int max = _soldMenuCount[0];
+        int index = 0;
+        for (int i = 1; i < TOTAL_MENU_NUM; i++)
+        {
+            if (_soldMenuCount[i] > max)
+            {
+                max = _soldMenuCount[i];
+                index = i;
+            }
+        }
+        Bag newBag = new Bag();
+        Menu bestMenu = newBag.MenuNumberToMenu((MenuNumber)(index + 1));
+        if (_orderNum > 0)
+        {
+            Console.WriteLine($"가장 많이 팔린 메뉴 : {bestMenu.Name}");
+        }
+    }
+
     public static void CalculateBag(Bag bag)
     {
         _orderNum++;
         _totalProfit += bag.CalculateTotalPrice();
+        bag.AddMenuCount(_soldMenuCount);
     }
 
     public static void PrintTotalProfit()
@@ -91,6 +115,8 @@
                 return "디저트";
             case MenuType.Tumbler:
                 return "텀블러";
+            case MenuType.Set:
+                return "세트";
         }
         return "";
     }

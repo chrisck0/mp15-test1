@@ -2,5 +2,6 @@
 {
     Drink = 1,
     Dessert,
-    Tumbler
+    Tumbler,
+    Set
 }
