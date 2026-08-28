@@ -17,7 +17,7 @@
         Console.WriteLine("----------------------------------------");
         bag.PrintBag();
         Console.WriteLine("----------------------------------------");
-        Console.WriteLine("0. 분류별 메뉴판   1. 담기   2. 전체 비우기   3. 결제   4. 영업 종료");
+        Console.WriteLine("0. 분류별 메뉴판   1. 담기   2. 수량 변경   3. 전체 비우기   4. 결제   5. 영업 종료");
     }
 
     public static void PrintMenu()
