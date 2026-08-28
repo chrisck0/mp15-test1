@@ -11,5 +11,6 @@
         menuType = type;
     }
 
-    public abstract void CalculatePrice();
+    public abstract int CalculatePrice();
+    public abstract void ResetTotalNum();
 }
